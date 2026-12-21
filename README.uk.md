@@ -39,10 +39,11 @@ rcon.password=<реальний пароль — не лишай порожні�
 ## Підключення (Claude Desktop / Claude Code)
 
 ```bash
-claude mcp add minecraft-rcon-mcp -- node /абсолютний/шлях/до/minecraft-rcon-mcp/src/server.js \
+claude mcp add minecraft-rcon-mcp \
   -e MC_RCON_HOST=127.0.0.1 \
   -e MC_RCON_PORT=25575 \
-  -e MC_RCON_PASSWORD=<той самий пароль із server.properties>
+  -e MC_RCON_PASSWORD=<той самий пароль із server.properties> \
+  -- node /абсолютний/шлях/до/minecraft-rcon-mcp/src/server.js
 ```
 
 `MC_RCON_HOST` типово `127.0.0.1`, `MC_RCON_PORT` типово `25575`, якщо не
@@ -130,8 +131,10 @@ MCP-протокол (`StdioClientTransport` + `Client`), не лише прям
 функцій.
 
 Кожен тест, що потребує живого сервера, ПРОПУСКАЄТЬСЯ (не провалюється),
-якщо `MC_RCON_HOST`/`MC_RCON_PORT`/`MC_RCON_PASSWORD` не задано — у CI
-нема Minecraft-сервера під рукою, і на цьому не варто блокуватись.
+якщо `MC_RCON_HOST`/`MC_RCON_PORT`/`MC_RCON_PASSWORD` не задано, тож
+локальний запуск не блокується без Minecraft-сервера. Сам CI завантажує й
+запускає справжній Paper-сервер з увімкненим RCON і ганяє проти нього
+весь набір (`.github/workflows/ci.yml`).
 
 ## Безпека
 
